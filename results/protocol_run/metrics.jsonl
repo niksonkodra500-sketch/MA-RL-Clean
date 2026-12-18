@@ -1,0 +1,9 @@
+{"stage": "single", "episode": 100, "epsilon": 0.821, "train_success": 0.39, "eval_success": 1.0, "td_loss": 0.60793, "elapsed_s": 1.2}
+{"stage": "single", "episode": 200, "epsilon": 0.643, "train_success": 0.8, "eval_success": 0.8, "td_loss": 0.06885, "elapsed_s": 2.5}
+{"stage": "single", "episode": 300, "epsilon": 0.464, "train_success": 0.95, "eval_success": 1.0, "td_loss": 0.00823, "elapsed_s": 3.6}
+{"stage": "single", "episode": 400, "epsilon": 0.286, "train_success": 1.0, "eval_success": 1.0, "td_loss": 0.00097, "elapsed_s": 4.2}
+{"stage": "single", "episode": 500, "epsilon": 0.107, "train_success": 1.0, "eval_success": 1.0, "td_loss": 0.00022, "elapsed_s": 4.8}
+{"stage": "multi", "episode": 250, "epsilon": 0.881, "train_success": 0.068, "eval_success": 0.8, "td_loss": 0.11831, "elapsed_s": 10.0}
+{"stage": "multi", "episode": 500, "epsilon": 0.762, "train_success": 0.232, "eval_success": 1.0, "td_loss": 0.19216, "elapsed_s": 20.8}
+{"stage": "multi", "episode": 750, "epsilon": 0.643, "train_success": 0.548, "eval_success": 1.0, "td_loss": 0.26049, "elapsed_s": 29.8}
+{"stage": "multi", "episode": 1000, "epsilon": 0.524, "train_success": 0.844, "eval_success": 1.0, "td_loss": 0.29889, "elapsed_s": 36.9}

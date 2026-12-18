@@ -1,0 +1,31 @@
+THIRD-PARTY NOTICES — MA-RL ANDROID SOURCE CANDIDATE
+
+This notice identifies the model and native inference runtime whose source and license evidence have been reviewed for this candidate. It is not a complete generated-APK SBOM or binary-to-source attestation.
+
+1. TinyLlama-1.1B-Chat-v1.0
+
+Model creator: TinyLlama project.
+Model card: https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0
+Declared license: Apache License 2.0 (the model card metadata declares apache-2.0).
+
+2. TinyLlama 1.1B Chat v1.0 Q4_K_M GGUF
+
+The bundled quantized model is attributed by its repository card to the TinyLlama base model and identifies TheBloke as the quantizer/redistributor. The repository metadata declares Apache-2.0. The exact file page states that the GGUF was made with llama.cpp commit e39106c and credits Massed Compute for quantization hardware.
+Repository: https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF
+Exact file revision: c1d7cb837a660d93ba28f936efb148591bfba3e9
+File: tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf
+SHA-256: 9fecc3b3cd76bba89d504f29b616eedf7da85b96540e490ca5824d3f7d2776a0
+Declared license: Apache License 2.0 (repository metadata declares apache-2.0).
+
+3. llama.cpp
+
+Copyright (c) 2023-2024 The ggml authors.
+Source: https://github.com/ggml-org/llama.cpp/tree/b4000
+Vendored commit: c02e5ab2a675c8bc1abc8b1e4cb6a93b26bdcce7
+License: MIT. The complete MIT license text is included in llama.cpp-MIT.txt and matches the vendored source LICENSE byte-for-byte.
+
+License texts
+
+The Apache License 2.0 text is included in Apache-2.0.txt. The llama.cpp MIT license text is included in llama.cpp-MIT.txt. The declared model license and the runtime's source license are distinct components; the notices identify each separately.
+
+The exact model conversion command and original checkpoint digest, independent training-data/license review, and complete native dependency and APK binary/SBOM mapping remain open provenance work.

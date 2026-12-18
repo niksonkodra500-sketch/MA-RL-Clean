@@ -1,0 +1,19 @@
+SPECIALIST on A_vert phase 0 (home patrol) -> vault
+  t= 0 intruder (0, 2) -right-> (1, 2) | guard (3, 0) -> (3, 1)
+  t= 1 intruder (1, 2) -right-> (2, 2) | guard (3, 1) -> (3, 2)
+  t= 2 intruder (2, 2) -right-> (3, 2) | guard (3, 2) -> (3, 3)
+  t= 3 intruder (3, 2) -right-> (4, 2) | guard (3, 3) -> (3, 4)
+  t= 4 intruder (4, 2) -right-> (5, 2) | guard (3, 4) -> (3, 5) [vault]
+
+GENERALIST on B_horiz phase 0 (unseen by specialist) -> vault
+  t= 0 intruder (0, 2) -up-> (0, 1) | guard (0, 2) -> (1, 2)
+  t= 1 intruder (0, 1) -down-> (0, 2) | guard (1, 2) -> (2, 2)
+  t= 2 intruder (0, 2) -right-> (1, 2) | guard (2, 2) -> (3, 2)
+  t= 3 intruder (1, 2) -up-> (1, 1) | guard (3, 2) -> (4, 2)
+  t= 4 intruder (1, 1) -right-> (2, 1) | guard (4, 2) -> (5, 2)
+  t= 5 intruder (2, 1) -stay-> (2, 1) | guard (5, 2) -> (4, 2)
+  t= 6 intruder (2, 1) -stay-> (2, 1) | guard (4, 2) -> (3, 2)
+  t= 7 intruder (2, 1) -right-> (3, 1) | guard (3, 2) -> (2, 2)
+  t= 8 intruder (3, 1) -down-> (3, 2) | guard (2, 2) -> (1, 2)
+  t= 9 intruder (3, 2) -right-> (4, 2) | guard (1, 2) -> (0, 2)
+  t=10 intruder (4, 2) -right-> (5, 2) | guard (0, 2) -> (1, 2) [vault]

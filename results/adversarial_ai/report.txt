@@ -1,0 +1,9 @@
+AI red-team lab — own DQN agent, observation-space attacks
+train episodes/agent: 800; eval episodes/attack: 200
+
+attack                  clean-trained  adv-trained
+clean                            100%          96%
+goal_swap_all                      0%          18%
+goal_dropout_all                   3%           6%
+pos_spoof_all                     32%          58%
+goal_swap_p33                     96%          96%

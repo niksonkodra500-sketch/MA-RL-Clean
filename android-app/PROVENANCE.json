@@ -1,0 +1,309 @@
+{
+  "manifest_version": 2,
+  "reviewed_on": "2026-12-18",
+  "scope": "Source-level provenance for identified Android model and native runtime components. This is not a complete APK SBOM or binary-to-source attestation.",
+  "native_dependency_trace": "NATIVE_DEPENDENCY_TRACE.json",
+  "model_data_research_note": "MODEL_DATA_PROVENANCE_RESEARCH.md",
+  "model_training_data_evidence": {
+    "pretraining_claims": {
+      "named_parent_repository": "https://huggingface.co/TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T",
+      "contemporaneous_candidate_revision": "4b8dd7e43ec08c24ccaf89cbf67898cff53c95ae",
+      "candidate_weight_file": "pytorch_model.bin",
+      "candidate_weight_sha256": "2f71ffc28a0118384d5b3888c8a1fdc1498ed0666c808b68873d4e2dc3351c5b",
+      "candidate_weight_size_bytes": 4400254027,
+      "candidate_status": "The Chat-v1.0 card names the parent repository but does not pin this revision or file digest as the actual training input.",
+      "paper": "https://arxiv.org/html/2401.02385v2",
+      "claimed_corpora": [
+        "https://huggingface.co/datasets/cerebras/SlimPajama-627B",
+        "https://huggingface.co/datasets/bigcode/starcoderdata"
+      ],
+      "reported_mix": "The paper describes roughly 950B combined tokens, sampled about 7:3 and repeated for approximately three epochs/3T tokens; it says SlimPajama's GitHub subset was removed before sampling code from StarCoderData.",
+      "version_scope": "The paper separately describes later v1.1 training at 2T tokens with staged domain data; that is not evidence for the named v1.0 parent checkpoint."
+    },
+    "chat_training_claims": {
+      "model_card_release_revision": "44ea18ec0e103c9311746c7ba3f9057ae8e9bee4",
+      "later_model_card_revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+      "later_card_url": "https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0/blob/fe8a4ea1ffedaf415f4da2f062534de366a451e6/README.md",
+      "declared_model_license": "Apache-2.0",
+      "publisher_claim": "The card names the 3T parent repository, describes a Zephyr-recipe UltraChat variant followed by DPO on UltraFeedback using GPT-4 rankings, but does not identify exact source file revisions, preprocessing, or training configuration.",
+      "public_end_of_training_candidate": {
+        "revision": "f14d07ebbfc8879c68b3bababc183eda67d231b3",
+        "repo_url": "https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0/tree/f14d07ebbfc8879c68b3bababc183eda67d231b3",
+        "file": "model.safetensors",
+        "file_sha256": "6e6001da2106d4757498752a021df6c2bdc332c650aae4bae6b0c004dcf14933",
+        "file_size_bytes": 2200119864,
+        "status": "Public candidate checkpoint; TheBloke's GGUF file record does not explicitly bind conversion to this revision or file digest."
+      }
+    },
+    "dataset_tag_conflict": {
+      "release_card_revision": "44ea18ec0e103c9311746c7ba3f9057ae8e9bee4",
+      "release_card_dataset_tags": [
+        "cerebras/SlimPajama-627B",
+        "bigcode/starcoderdata",
+        "OpenAssistant/oasst_top1_2023-08-25"
+      ],
+      "release_card_prose_claims": [
+        "UltraChat variant",
+        "UltraFeedback DPO"
+      ],
+      "later_card_revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+      "later_card_dataset_tags": [
+        "cerebras/SlimPajama-627B",
+        "bigcode/starcoderdata",
+        "HuggingFaceH4/ultrachat_200k",
+        "HuggingFaceH4/ultrafeedback_binarized"
+      ],
+      "quantized_repo_card_revision": "52e7645ba7c309695bec7ac98f4f005b139cf465",
+      "quantized_repo_also_tags_openassistant": true,
+      "finding": "This is an unresolved card-metadata discrepancy, not proof of the exact training inputs. No exact dataset snapshot is pinned."
+    },
+    "dataset_license_and_provenance_notes": [
+      {
+        "dataset": "SlimPajama / RedPajama",
+        "sources": [
+          "https://huggingface.co/datasets/cerebras/SlimPajama-627B",
+          "https://huggingface.co/datasets/togethercomputer/RedPajama-Data-1T",
+          "https://raw.githubusercontent.com/togethercomputer/RedPajama-Data/rp_v1/README.md",
+          "https://commoncrawl.org/terms-of-use/full/",
+          "https://huggingface.co/datasets/allenai/c4",
+          "https://info.arxiv.org/help/api/tou.html",
+          "https://archive.org/details/stackexchange"
+        ],
+        "finding": "Official records describe SlimPajama as a cleaned/deduplicated RedPajama derivative with a Books component still present (about 4.2% by its source proportions) and subset-specific terms. RedPajama says the corpus follows source-subset terms; its Books config was marked defunct after reported infringement involving Books3. The repository's Apache-2.0 code license is not a blanket license for all corpus text. Common Crawl, C4, arXiv, and Stack Exchange sources carry distinct upstream terms. No exact TinyLlama subset, revision, or document list is linked."
+      },
+      {
+        "dataset": "StarCoderData / The Stack",
+        "sources": [
+          "https://huggingface.co/datasets/bigcode/starcoderdata",
+          "https://huggingface.co/datasets/bigcode/the-stack",
+          "https://www.bigcode-project.org/docs/about/the-stack/",
+          "https://huggingface.co/datasets/bigcode/the-stack-metadata",
+          "https://github.com/bigcode-project/opt-out-v2"
+        ],
+        "finding": "The Stack terms require compliance with original repository licenses, including attribution where applicable, and describe per-data-point provenance, version-specific changes, and a validated removal/update process; the publisher notes automated license-attribution limits. StarCoderData's TinyLlama model-association display is not a run record. No exact TinyLlama revision, file set, source-license handling, or attribution record is established."
+      },
+      {
+        "dataset": "UltraChat / UltraChat 200k",
+        "sources": [
+          "https://huggingface.co/datasets/openbmb/UltraChat",
+          "https://raw.githubusercontent.com/thunlp/UltraChat/main/README.md",
+          "https://huggingface.co/datasets/allenai/c4",
+          "https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k"
+        ],
+        "finding": "OpenBMB describes ChatGPT Turbo-generated dialogues and says it does not directly use Internet data as prompts, while also documenting an Assistance-on-Existing-Materials sector generated from about 100,000 materials extracted from C4. OpenBMB and H4 declare MIT; H4 documents a filtered derivative. These publisher declarations do not independently clear C4-derived materials or outputs. Exact TinyLlama revision, files, and preprocessing are unknown."
+      },
+      {
+        "dataset": "UltraFeedback / UltraFeedback Binarized",
+        "sources": [
+          "https://huggingface.co/datasets/openbmb/UltraFeedback",
+          "https://github.com/OpenBMB/UltraFeedback",
+          "https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized",
+          "https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized/raw/main/create_dataset.py",
+          "https://github.com/OpenBMB/UltraFeedback/issues/8",
+          "https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized/discussions/3"
+        ],
+        "finding": "OpenBMB identifies six prompt sources and per-row source metadata and declares MIT, but does not provide independent clearance for every nested input/output. H4's processing script pins OpenBMB revision 40b436560ca83a8dba36114c22ab3c66e43f6d5e and filters TruthfulQA-labeled and matching prompts; official histories record an OpenBMB score correction on 2023-12-29 and H4 filtering on 2024-01-08. Exact TinyLlama revision, split, and files remain unknown; the dated changes do not prove which snapshot was consumed."
+      },
+      {
+        "dataset": "OpenAssistant / oasst_top1_2023-08-25",
+        "sources": [
+          "https://huggingface.co/datasets/OpenAssistant/oasst_top1_2023-08-25",
+          "https://huggingface.co/datasets/OpenAssistant/oasst_top1_2023-08-25/raw/main/README.md",
+          "https://open-assistant.io/",
+          "https://open-assistant.io/terms-of-service",
+          "https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v0.5",
+          "https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v0.6"
+        ],
+        "finding": "The dated dataset card declares Apache-2.0, while the OpenAssistant FAQ says training data would be CC BY 4.0; the reviewed publisher records do not reconcile them. Maintainer documentation describes permissive-license and personal-information screening requirements but the card gives no item-level rights ledger. TinyLlama Chat-v0.5 prose claims use of this dataset; Chat-v0.6 retains its tag while prose describes UltraChat and UltraFeedback. These are conflicting publisher records, not run-linked evidence."
+      }
+    ],
+    "publisher_source_review": {
+      "status": "completed_for_public_source_signal_review",
+      "families_reviewed": [
+        "SlimPajama / RedPajama",
+        "StarCoderData / The Stack",
+        "UltraChat / UltraChat 200k",
+        "UltraFeedback / UltraFeedback Binarized",
+        "OpenAssistant / oasst_top1_2023-08-25"
+      ],
+      "source_scope": "Official dataset cards, maintainer repositories, license and terms pages, revision histories, and TinyLlama model cards.",
+      "independent_legal_clearance": false,
+      "actual_tinyllama_training_input_linkage": "unresolved_without_run_records",
+      "scope_note": "Publisher declarations and model-card associations are not treated as independent legal clearance or proof of exact TinyLlama training inputs; no exact training manifest, source snapshot hashes, or item/file manifest was established."
+    },
+    "conversion_record": {
+      "output_repo_revision": "c1d7cb837a660d93ba28f936efb148591bfba3e9",
+      "output_file_sha256": "9fecc3b3cd76bba89d504f29b616eedf7da85b96540e490ca5824d3f7d2776a0",
+      "attributed_llama_cpp_commit": "e39106c",
+      "exact_command_and_options_recorded": false,
+      "source_weight_revision_and_hash_bound": false
+    },
+    "independent_dataset_license_review_completed": false
+  },
+  "components": [
+    {
+      "id": "tinyllama-base-model",
+      "name": "TinyLlama-1.1B-Chat-v1.0",
+      "role": "Base model for the bundled quantized GGUF",
+      "upstream_repository": "https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "declared_license": "Apache-2.0",
+      "license_evidence": "Hugging Face model card metadata declares apache-2.0",
+      "bundled_directly": false,
+      "notes": "The chat card names the 3T parent repository and describes pretraining/chat alignment. Public candidate file revisions and hashes, card-version conflicts, dataset licensing signals, and unresolved input binding are documented in model_training_data_evidence."
+    },
+    {
+      "id": "tinyllama-q4-k-m-gguf",
+      "name": "TinyLlama 1.1B Chat v1.0 Q4_K_M GGUF",
+      "role": "Bundled model asset",
+      "upstream_repository": "https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF",
+      "upstream_file_page": "https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/blob/c1d7cb837a660d93ba28f936efb148591bfba3e9/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf",
+      "upstream_file_revision": "c1d7cb837a660d93ba28f936efb148591bfba3e9",
+      "declared_license": "Apache-2.0",
+      "license_evidence": "Hugging Face repository metadata declares apache-2.0",
+      "redistributor": "TheBloke",
+      "artifact_path": "app/src/main/assets/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf",
+      "size_bytes": 668788096,
+      "sha256": "9fecc3b3cd76bba89d504f29b616eedf7da85b96540e490ca5824d3f7d2776a0",
+      "format_metadata": {
+        "format": "GGUF v3",
+        "architecture": "llama",
+        "tensor_count": 201,
+        "model_name": "tinyllama_tinyllama-1.1b-chat-v1.0"
+      },
+      "conversion_evidence": "The exact output file is pinned to repository commit c1d7cb837a660d93ba28f936efb148591bfba3e9 and attributed to llama.cpp commit e39106c. Public Chat-v1.0 checkpoint candidate f14d07ebbfc8879c68b3bababc183eda67d231b3 has model.safetensors SHA-256 6e6001da2106d4757498752a021df6c2bdc332c650aae4bae6b0c004dcf14933, but the conversion record does not bind to it. Exact command/options and source input remain open.",
+      "notes": "The local size and SHA-256 match the exact upstream GGUF file record. The upstream model card says the quantized files were produced using hardware provided by Massed Compute. Training-data claims and caveats are in model_training_data_evidence."
+    },
+    {
+      "id": "llama-cpp",
+      "name": "llama.cpp",
+      "role": "Vendored native inference runtime used by the Android JNI target",
+      "upstream_repository": "https://github.com/ggml-org/llama.cpp.git",
+      "source_path": "third_party/llama.cpp",
+      "tag": "b4000",
+      "commit": "c02e5ab2a675c8bc1abc8b1e4cb6a93b26bdcce7",
+      "commit_date": "2024-10-31",
+      "declared_license": "MIT",
+      "license_source_path": "third_party/llama.cpp/LICENSE",
+      "license_asset_path": "app/src/main/assets/licenses/llama.cpp-MIT.txt",
+      "license_sha256": "e562a2ddfaf8280537795ac5ecd34e3012b6582a147ef69ba6a6a5c08c84757d",
+      "license_asset_is_byte_identical_to_source": true,
+      "build_target": "llama_jni",
+      "native_linkage": "The source requests static llama/ggml CMake targets linked into the shared llama_jni target. JNI directly names Android NDK libraries android and log; ggml source declares Threads::Threads, m when found, and dl on Android. The retained v1.5.14 APK has separate historical ELF observations in NATIVE_DEPENDENCY_TRACE.json; those do not verify the current source candidate.",
+      "native_dependency_trace": "NATIVE_DEPENDENCY_TRACE.json",
+      "build_configuration": {
+        "BUILD_SHARED_LIBS": "OFF",
+        "GGML_STATIC": "ON",
+        "LLAMA_BUILD_COMMON": "OFF",
+        "LLAMA_BUILD_TESTS": "OFF",
+        "LLAMA_BUILD_EXAMPLES": "OFF",
+        "LLAMA_BUILD_SERVER": "OFF",
+        "LLAMA_CURL": "OFF",
+        "LLAMA_ALL_WARNINGS": "OFF",
+        "LLAMA_ALL_WARNINGS_3RD_PARTY": "OFF",
+        "LLAMA_FATAL_WARNINGS": "OFF",
+        "LLAMA_SANITIZE_THREAD": "OFF",
+        "LLAMA_SANITIZE_ADDRESS": "OFF",
+        "LLAMA_SANITIZE_UNDEFINED": "OFF",
+        "GGML_BUILD_TESTS": "OFF",
+        "GGML_BUILD_EXAMPLES": "OFF",
+        "GGML_ALL_WARNINGS": "OFF",
+        "GGML_ALL_WARNINGS_3RD_PARTY": "OFF",
+        "GGML_FATAL_WARNINGS": "OFF",
+        "GGML_SANITIZE_THREAD": "OFF",
+        "GGML_SANITIZE_ADDRESS": "OFF",
+        "GGML_SANITIZE_UNDEFINED": "OFF",
+        "GGML_GPROF": "OFF",
+        "GGML_LTO": "OFF",
+        "GGML_CCACHE": "OFF",
+        "GGML_CPU_HBM": "OFF",
+        "GGML_NATIVE": "OFF",
+        "GGML_AVX": "OFF",
+        "GGML_AVX2": "OFF",
+        "GGML_AVX512": "OFF",
+        "GGML_AVX512_VBMI": "OFF",
+        "GGML_AVX512_VNNI": "OFF",
+        "GGML_AVX512_BF16": "OFF",
+        "GGML_AMX_TILE": "OFF",
+        "GGML_AMX_INT8": "OFF",
+        "GGML_AMX_BF16": "OFF",
+        "GGML_FMA": "OFF",
+        "GGML_F16C": "OFF",
+        "GGML_LASX": "OFF",
+        "GGML_LSX": "OFF",
+        "GGML_SVE": "OFF",
+        "GGML_ACCELERATE": "OFF",
+        "GGML_BLAS": "OFF",
+        "GGML_LLAMAFILE": "OFF",
+        "GGML_CUDA": "OFF",
+        "GGML_CUDA_GRAPHS": "OFF",
+        "GGML_MUSA": "OFF",
+        "GGML_HIPBLAS": "OFF",
+        "GGML_HIP_UMA": "OFF",
+        "GGML_VULKAN": "OFF",
+        "GGML_KOMPUTE": "OFF",
+        "GGML_METAL": "OFF",
+        "GGML_METAL_EMBED_LIBRARY": "OFF",
+        "GGML_OPENMP": "OFF",
+        "GGML_RPC": "OFF",
+        "GGML_AMX": "OFF",
+        "GGML_SYCL": "OFF",
+        "GGML_SYCL_F16": "OFF"
+      },
+      "compatibility_variables": {
+        "LLAMA_CUBLAS": "OFF",
+        "LLAMA_CUDA": "OFF",
+        "LLAMA_KOMPUTE": "OFF",
+        "LLAMA_METAL": "OFF",
+        "LLAMA_METAL_EMBED_LIBRARY": "OFF",
+        "LLAMA_NATIVE": "OFF",
+        "LLAMA_RPC": "OFF",
+        "LLAMA_SYCL": "OFF",
+        "LLAMA_SYCL_F16": "OFF",
+        "LLAMA_CANN": "OFF",
+        "GGML_CANN": "OFF"
+      },
+      "ineffective_settings_removed": [
+        {
+          "name": "GGML_OPENCL",
+          "reason": "Pinned b4000 does not declare or consume this variable."
+        }
+      ],
+      "submodules": [
+        {
+          "path": "ggml/src/kompute",
+          "commit": "4565194ed7c32d1d2efa32ceab4d3c6cae006306",
+          "declared_license": "Apache-2.0",
+          "built_or_linked": false,
+          "reason": "GGML_KOMPUTE is explicitly disabled in the Android CMake configuration."
+        }
+      ]
+    }
+  ],
+  "notice_asset": "app/src/main/assets/licenses/THIRD_PARTY_NOTICES.txt",
+  "license_assets": [
+    "app/src/main/assets/licenses/Apache-2.0.txt",
+    "app/src/main/assets/licenses/llama.cpp-MIT.txt",
+    "app/src/main/assets/licenses/THIRD_PARTY_NOTICES.txt"
+  ],
+  "readiness_validation": {
+    "windows_job_object_source": "mocked_regression_only",
+    "windows_job_object_native": "unverified",
+    "windows_os_sandbox": "not_implemented",
+    "windows_os_sandbox_source": "not_implemented",
+    "live_delegated_cgroup_enforcement": "unverified_no_writable_host",
+    "physical_android_device": "unverified",
+    "current_candidate_binary_sbom": "unbuilt"
+  },
+  "open_evidence": [
+    "Exact 3T parent-checkpoint revision/digest used to fine-tune Chat-v1.0 and exact Chat-v1.0 weights used for GGUF conversion. Public candidate revisions and hashes are documented, but the run/conversion records do not bind to them.",
+    "Exact SFT/DPO dataset revisions and file hashes, preprocessing, training configuration, and resolution of the OpenAssistant-versus-H4 dataset-tag discrepancy.",
+    "Source-level provenance/license review of the exact inputs remains open: official publisher documentation for five named families has been reviewed, but exact snapshots, source records, and run-linked license/attribution/removal context for the actual pretraining blend, StarCoder/The Stack files, UltraFeedback nested prompt sources, and other inputs remain unresolved. Exact TinyLlama training-input linkage remains unresolved without run records.",
+    "Exact GGUF conversion command, options, and environment; only output commit c1d7cb837a660d93ba28f936efb148591bfba3e9 and llama.cpp commit e39106c are identified.",
+    "For the current unbuilt source candidate: exact libllama_jni.so contents, retained static archive objects, final dynamic dependencies/DT_NEEDED list, per-ABI hashes, and packaged native-library inventory. Historical v1.5.14 ELF hashes and dependencies are recorded separately in NATIVE_DEPENDENCY_TRACE.json.",
+    "Actual CMake/NDK/compiler/linker versions and emitted link command; the generated-artifact effect of GGML_STATIC=ON has not been checked.",
+    "Windows Job Object cleanup has mocked source-level coverage, but native Windows behavior is unverified and the Windows OS-sandbox backend is not implemented.",
+    "Physical-device validation and live delegated-cgroup enforcement remain separate readiness gates; this host has no writable delegated cgroup subtree.",
+    "The current source candidate has not been built; its native binary inventory, per-ABI hashes, final dependencies, and complete APK SBOM remain open."
+  ],
+  "apk_built_for_this_review": false
+}

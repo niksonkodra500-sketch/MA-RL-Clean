@@ -1,0 +1,269 @@
+{
+  "trace_version": 1,
+  "trace_kind": "source-only-native-cmake-dependency-trace",
+  "reviewed_on": "2026-12-18",
+  "scope": "Maps the Android JNI, llama, and ggml CMake targets and declared platform/build-tool inputs from source, with a separately scoped read-only observation of the pre-existing signed v1.5.14 APK. That historical binary evidence does not apply to the current source candidate. This is not a complete binary SBOM, final linker map, or candidate binary attestation.",
+  "complete_binary_sbom": false,
+  "pinned_runtime": {
+    "name": "llama.cpp",
+    "upstream_repository": "https://github.com/ggml-org/llama.cpp.git",
+    "tag": "b4000",
+    "commit": "c02e5ab2a675c8bc1abc8b1e4cb6a93b26bdcce7",
+    "source_path": "third_party/llama.cpp",
+    "declared_license": "MIT",
+    "license_path": "third_party/llama.cpp/LICENSE",
+    "license_sha256": "e562a2ddfaf8280537795ac5ecd34e3012b6582a147ef69ba6a6a5c08c84757d"
+  },
+  "targets": [
+    {
+      "name": "llama_jni",
+      "kind": "shared Android JNI library",
+      "declared_in": "native/CMakeLists.txt",
+      "source_files": [
+        "native/llama_jni.cpp"
+      ],
+      "direct_link_inputs": [
+        {
+          "name": "llama",
+          "kind": "internal target"
+        },
+        {
+          "name": "android",
+          "kind": "Android NDK platform library"
+        },
+        {
+          "name": "log",
+          "kind": "Android NDK platform library"
+        }
+      ],
+      "compile_standard": "C++17 for the JNI wrapper"
+    },
+    {
+      "name": "llama",
+      "kind": "static library when BUILD_SHARED_LIBS=OFF",
+      "declared_in": "third_party/llama.cpp/src/CMakeLists.txt",
+      "source_files": [
+        "third_party/llama.cpp/src/llama.cpp",
+        "third_party/llama.cpp/src/llama-vocab.cpp",
+        "third_party/llama.cpp/src/llama-grammar.cpp",
+        "third_party/llama.cpp/src/llama-sampling.cpp",
+        "third_party/llama.cpp/src/unicode.cpp",
+        "third_party/llama.cpp/src/unicode-data.cpp"
+      ],
+      "direct_link_inputs": [
+        {
+          "name": "ggml",
+          "kind": "internal target",
+          "relationship": "PUBLIC"
+        }
+      ],
+      "compile_standard": "C++11 minimum declared by upstream target"
+    },
+    {
+      "name": "ggml",
+      "kind": "static library when BUILD_SHARED_LIBS=OFF",
+      "declared_in": "third_party/llama.cpp/ggml/src/CMakeLists.txt",
+      "core_source_files": [
+        "third_party/llama.cpp/ggml/src/ggml.c",
+        "third_party/llama.cpp/ggml/src/ggml-alloc.c",
+        "third_party/llama.cpp/ggml/src/ggml-backend.cpp",
+        "third_party/llama.cpp/ggml/src/ggml-quants.c",
+        "third_party/llama.cpp/ggml/src/ggml-aarch64.c"
+      ],
+      "cpu_backend": {
+        "implementation_file": "third_party/llama.cpp/ggml/src/ggml-backend.cpp",
+        "implementation_symbol": "ggml_backend_cpu_init",
+        "llama_call_site": "third_party/llama.cpp/src/llama.cpp",
+        "note": "The CPU backend is part of the core ggml target in this revision; there is no separate ggml-cpu target or ggml/src/ggml-cpu directory."
+      },
+      "declared_platform_link_inputs": [
+        {
+          "name": "Threads::Threads",
+          "condition": "always added by ggml/src/CMakeLists.txt",
+          "classification": "CMake/platform threading dependency"
+        },
+        {
+          "name": "m",
+          "condition": "added when find_library(MATH_LIBRARY m) succeeds; Android is not excluded",
+          "classification": "Android platform math library"
+        },
+        {
+          "name": "dl",
+          "condition": "added when CMAKE_SYSTEM_NAME matches Android",
+          "classification": "Android platform dynamic-loader library"
+        }
+      ],
+      "optional_backend_sources": "Backend-specific source lists are selected by upstream CMake conditions; Android CMake pins the corresponding declared options off. ggml-aarch64.c remains in the core target."
+    }
+  ],
+  "android_build_inputs": {
+    "target_abis": [
+      "arm64-v8a",
+      "x86_64"
+    ],
+    "minimum_api": 24,
+    "build_type": "Release",
+    "position_independent_code": true,
+    "android_stl": "c++_static",
+    "shared_target": "llama_jni",
+    "static_upstream_targets_requested": [
+      "llama",
+      "ggml"
+    ],
+    "static_link_mode_note": "GGML_STATIC is ON. In pinned b4000, this adds -static to link options in ggml/src CMake directory scope. No build or emitted linker command was inspected, so the actual effect on any generated artifact is unresolved."
+  },
+  "build_time_tools_and_metadata": [
+    {
+      "name": "CMake",
+      "role": "Configures the Android native targets; build scripts use the NDK CMake toolchain file."
+    },
+    {
+      "name": "Android NDK toolchain/compiler/linker",
+      "role": "Cross-compiles the configured ABIs against Android API 24; exact resolved toolchain build and output hashes are not recorded here."
+    },
+    {
+      "name": "Git (optional at configure time)",
+      "role": "llama.cpp build-info.cmake uses find_package(Git) and Git commands to fill version metadata; this is build tooling, not a runtime library dependency."
+    },
+    {
+      "name": "C compiler metadata commands",
+      "role": "build-info.cmake records compiler --version and -dumpmachine results; these do not establish final binary provenance by themselves."
+    }
+  ],
+  "optional_backend_and_feature_options": {
+    "verified_upstream_options_forced_off": [
+      "GGML_ACCELERATE",
+      "GGML_BLAS",
+      "GGML_LLAMAFILE",
+      "GGML_CUDA",
+      "GGML_CUDA_GRAPHS",
+      "GGML_MUSA",
+      "GGML_HIPBLAS",
+      "GGML_HIP_UMA",
+      "GGML_VULKAN",
+      "GGML_KOMPUTE",
+      "GGML_METAL",
+      "GGML_METAL_EMBED_LIBRARY",
+      "GGML_OPENMP",
+      "GGML_RPC",
+      "GGML_AMX",
+      "GGML_SYCL",
+      "GGML_SYCL_F16",
+      "GGML_CPU_HBM",
+      "GGML_NATIVE",
+      "GGML_AVX",
+      "GGML_AVX2",
+      "GGML_AVX512",
+      "GGML_AVX512_VBMI",
+      "GGML_AVX512_VNNI",
+      "GGML_AVX512_BF16",
+      "GGML_AMX_TILE",
+      "GGML_AMX_INT8",
+      "GGML_AMX_BF16",
+      "GGML_FMA",
+      "GGML_F16C",
+      "GGML_LASX",
+      "GGML_LSX",
+      "GGML_SVE"
+    ],
+    "source_gated_compatibility_variables_forced_off": [
+      "LLAMA_CUBLAS",
+      "LLAMA_CUDA",
+      "LLAMA_KOMPUTE",
+      "LLAMA_METAL",
+      "LLAMA_METAL_EMBED_LIBRARY",
+      "LLAMA_NATIVE",
+      "LLAMA_RPC",
+      "LLAMA_SYCL",
+      "LLAMA_SYCL_F16",
+      "LLAMA_CANN",
+      "GGML_CANN"
+    ],
+    "ineffective_setting_removed": {
+      "name": "GGML_OPENCL",
+      "reason": "Pinned b4000 does not declare or consume this option; it is not represented as a disabled backend."
+    }
+  },
+  "excluded_or_unlinked_sources": [
+    {
+      "name": "Kompute",
+      "source_path": "third_party/llama.cpp/ggml/src/kompute",
+      "upstream_repository": "https://github.com/nomic-ai/kompute.git",
+      "commit": "4565194ed7c32d1d2efa32ceab4d3c6cae006306",
+      "declared_license": "Apache-2.0",
+      "reason": "Pinned submodule is present but GGML_KOMPUTE is forced off; it is not in the active Android target graph."
+    },
+    {
+      "name": "gguf-py",
+      "source_path": "third_party/llama.cpp/gguf-py",
+      "reason": "Python tooling is outside the Android native CMake target graph."
+    }
+  ],
+  "source_evidence_files": [
+    "native/CMakeLists.txt",
+    "native/llama_jni.cpp",
+    "build_apk.sh",
+    "build_release_apk.sh",
+    "third_party/llama.cpp/CMakeLists.txt",
+    "third_party/llama.cpp/cmake/build-info.cmake",
+    "third_party/llama.cpp/src/CMakeLists.txt",
+    "third_party/llama.cpp/src/llama.cpp",
+    "third_party/llama.cpp/ggml/CMakeLists.txt",
+    "third_party/llama.cpp/ggml/src/CMakeLists.txt",
+    "third_party/llama.cpp/ggml/src/ggml-backend.cpp",
+    "third_party/llama.cpp/.gitmodules"
+  ],
+  "historical_apk_observations": {
+    "release": "v1.5.14",
+    "version_code": 20,
+    "artifact_path": "releases/v1.5.14/MA-RL-Agent-Hub-v1.5.14.apk",
+    "artifact_sha256": "a27db1cfd5883fdf4b9cd0a84a33dd97ae4f52058366ad535187f5e7bdb12775",
+    "inspection_method": "Read-only APK/library SHA-256 and ZIP inventory; ELF class/type/machine parsed from entry headers; SONAME and DT_NEEDED captured with readelf -d; no build or install.",
+    "applies_to_current_source_candidate": false,
+    "native_libraries": [
+      {
+        "archive_path": "lib/arm64-v8a/libllama_jni.so",
+        "abi": "arm64-v8a",
+        "elf_class": "ELF64",
+        "elf_type": "DYN",
+        "machine": "AArch64",
+        "sha256": "3a4b940f27e5ee2c5ee316420bf3a1a41fe10fc614bb62e1411366c39a1436fc",
+        "soname": "libllama_jni.so",
+        "needed": [
+          "libandroid.so",
+          "liblog.so",
+          "libm.so",
+          "libdl.so",
+          "libc.so"
+        ]
+      },
+      {
+        "archive_path": "lib/x86_64/libllama_jni.so",
+        "abi": "x86_64",
+        "elf_class": "ELF64",
+        "elf_type": "DYN",
+        "machine": "Advanced Micro Devices X86-64",
+        "sha256": "9b4536c102ecea861aa0b8245ca5912f22163c3853b8e0c093b4f78f471b3b0b",
+        "soname": "libllama_jni.so",
+        "needed": [
+          "libandroid.so",
+          "liblog.so",
+          "libm.so",
+          "libdl.so",
+          "libc.so"
+        ]
+      }
+    ],
+    "artifact_included_in_clean_source_repository": false,
+    "artifact_exclusion_reason": "The v1.5.14 APK is retained only in the original local worktree; release APKs are intentionally excluded from this source repository."
+  },
+  "open_evidence": [
+    "For the current unbuilt source candidate: exact libllama_jni.so contents, retained static archive objects, final dynamic dependencies/DT_NEEDED list, per-ABI hashes, and packaged native-library inventory. The v1.5.14 observations above are historical only.",
+    "Actual CMake/NDK/compiler/linker versions and emitted link command for the reviewed build; in particular, the generated-artifact effect of GGML_STATIC=ON has not been checked.",
+    "Build-to-APK binary/source mapping and complete generated-artifact SBOM.",
+    "Independent model checkpoint/conversion and training-data/license provenance remain tracked in PROVENANCE.json."
+  ],
+  "apk_built_for_this_review": false,
+  "historical_prior_release_binary_inspected": true,
+  "current_source_candidate_binary_inspected": false
+}

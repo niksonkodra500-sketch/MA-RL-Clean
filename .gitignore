@@ -1,0 +1,15 @@
+__pycache__/
+android-app/build/
+android-app/debug.keystore
+android-app/*.apk
+android-app/*.idsig
+# External codebases are shallow clones pinned by external/LOCKFILE.md — re-clone, don't commit.
+external/*
+!external/LOCKFILE.md
+
+# Generated Android release artifacts and private signing material
+android-app/releases/
+android-app/**/*.apk
+android-app/**/*.idsig
+**/*.keystore
+**/*.jks

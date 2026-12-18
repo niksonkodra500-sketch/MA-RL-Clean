@@ -1,0 +1,60 @@
+{
+  "env": {
+    "goals": "random corner per episode, observed",
+    "grid": "4x4",
+    "obs": "one-hot own pos (16) + one-hot goal (4)",
+    "shared_team_reward": true
+  },
+  "hyperparams": {
+    "batch": 32,
+    "epsilon": "1.0 -> 0.05 over first 70% of budget",
+    "gamma": 0.95,
+    "hidden": 64,
+    "lr": 0.001,
+    "max_steps_per_episode": 20,
+    "replay_capacity": 20000,
+    "tau_soft_target": 0.005,
+    "warmup_steps": 500
+  },
+  "master_seed": 0,
+  "protocol": "rl-protocol-v1",
+  "runtime": {
+    "code_sha256_16": {
+      "lesson04_neural_rl.py": "d98f2b1bd8920c14",
+      "rl_protocol.py": "11132a11ce1c8717"
+    },
+    "git_head": "uncommitted",
+    "numpy": "2.2.4",
+    "platform": "Linux-6.18.66-cloudflare-microvm-2026.12.2-x86_64-with-glibc2.41",
+    "python": "3.13.5"
+  },
+  "seeds": {
+    "agents": [
+      0,
+      100
+    ],
+    "env": 0,
+    "eval_heldout": 777777,
+    "eval_selection": 12345
+  },
+  "stages": {
+    "multi": {
+      "eval_episodes": 50,
+      "eval_every": 250,
+      "max_episodes": 3000,
+      "n_agents": 2
+    },
+    "single": {
+      "eval_episodes": 50,
+      "eval_every": 100,
+      "max_episodes": 800,
+      "n_agents": 1
+    }
+  },
+  "stopping": {
+    "consecutive_evals": 3,
+    "converge_at_eval_success": 0.98,
+    "heldout_episodes": 500,
+    "pass_threshold_heldout": 0.95
+  }
+}
