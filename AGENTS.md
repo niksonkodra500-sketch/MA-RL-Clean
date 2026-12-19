@@ -22,18 +22,25 @@ For the current four-agent project group, use these default responsibilities:
 | **Kalista** | Documentation, usability, and contributor-facing clarity |
 | **Coordinator / integrator** | Task definition, cross-role discussion, integration, final diff, and verification |
 
-Roles are starting points, not silos. For substantial work, each role should share concise findings with the others before implementation and request a challenge or review where another role has relevant expertise. If an agent is unavailable, the coordinator covers the gap.
+Roles are starting points, not silos. For substantial or cross-cutting work, all four roles participate in a short kickoff before implementation:
+
+1. Each role posts one concise finding from its area and one concrete question addressed to a different role. Route the questions so every role receives one.
+2. Each recipient replies to the question, including when the answer is uncertain or needs verification. Resolve the questions that affect scope or design before coding; carry lesser open questions into the plan with an owner.
+3. The coordinator summarizes the findings, replies, decisions, remaining assumptions, acceptance criteria, and task/file ownership in the project discussion before implementation starts.
+
+If a role is unavailable, the coordinator records the gap and covers that perspective. Roles may challenge one another's assumptions directly; discussion should stay focused on evidence and the task's acceptance criteria.
 
 ## Working sequence
 
 1. **Orient.** Check the branch and working tree, then read the relevant project docs and nearby implementation/tests. State the intended outcome and constraints before changing files.
-2. **Plan and divide.** For non-trivial work, define acceptance criteria and assign small, bounded tasks that can be pursued independently. Agree file ownership first; avoid concurrent edits to the same file. Share useful discoveries, assumptions, and blockers across roles.
-3. **Design before implementation.** Ask the architecture role to identify affected components, invariants, and the smallest viable change. Resolve material design disagreements before merging parallel work.
-4. **Implement and test.** Make reviewable changes. The implementation role should add or update focused tests for changed behavior and report exact commands and outcomes. Do not silently broaden scope to unrelated cleanup.
-5. **Challenge the result.** Have a different role inspect consequential changes for edge cases, security boundaries, regressions, and unsupported claims. Treat this as a prompt to verify—not as proof that the change is correct.
-6. **Integrate and report.** The coordinator resolves conflicts, reviews the complete diff, checks documentation links and test results, and reports what changed, what was verified, and any remaining uncertainty.
+2. **Kick off substantial work.** Complete the four-role finding/question/reply exchange above, then have the coordinator record the decisions and plan before implementation.
+3. **Plan and divide.** Define acceptance criteria and assign small, bounded tasks that can be pursued independently. Agree file ownership first; avoid concurrent edits to the same file. Share useful discoveries, assumptions, and blockers across roles.
+4. **Design before implementation.** Ask the architecture role to identify affected components, invariants, and the smallest viable change. Resolve material design disagreements before merging parallel work.
+5. **Implement and test.** Make reviewable changes. The implementation role should add or update focused tests for changed behavior and report exact commands and outcomes. Do not silently broaden scope to unrelated cleanup.
+6. **Challenge the result.** Have a different role inspect consequential changes for edge cases, security boundaries, regressions, and unsupported claims. Treat this as a prompt to verify—not as proof that the change is correct.
+7. **Integrate and report.** The coordinator resolves conflicts, reviews the complete diff, checks documentation links and test results, and reports what changed, what was verified, and any remaining uncertainty.
 
-For small, isolated changes, use the same checks without forcing a multi-agent workflow.
+For a small, isolated change (one bounded task with no cross-component behavior or material security, policy, architecture, or experiment-design impact), keep the workflow lightweight: the coordinator states the scope, one contributor makes the change, and the relevant focused check is run. Add a peer review only when the risk or uncertainty warrants it; do not require the full four-role kickoff or parallel task split.
 
 ## MARL and experiment safeguards
 
