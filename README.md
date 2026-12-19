@@ -152,6 +152,10 @@ Artifacts from the recorded run: `results/training_log.csv`,
 `results/training_curve.svg`, `results/policy_weights.npz`
 (copies in `/artifacts/lesson04_neural_rl/` for this session).
 
+## Project work protocol
+
+AI assistants and contributors should follow [`AGENTS.md`](AGENTS.md) for collaboration and verification. It complements the authorization and security boundaries in [`AI_USAGE.md`](AI_USAGE.md); the experiment-specific train/evaluate rules remain in [`PROTOCOL.md`](PROTOCOL.md).
+
 ## Run
 
 Lessons 1–3 and Alpha Stealth are standard-library only; Lesson 4/protocol need NumPy (`requirements.txt`):
