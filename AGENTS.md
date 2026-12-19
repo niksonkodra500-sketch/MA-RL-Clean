@@ -13,7 +13,7 @@ The supplied multi-agent orchestrator sketch is **reference material only**. Its
 
 ## Collaboration roles
 
-For the current four-agent project group, use these default responsibilities:
+For the current four-agent project group, use these default responsibilities. Coordinator assignment is per task, not permanent; every substantial-task kickoff must explicitly name its coordinator. Irelia is coordinating this PR.
 
 | Role | Default focus |
 |---|---|
@@ -22,7 +22,7 @@ For the current four-agent project group, use these default responsibilities:
 | **Kalista** | Documentation, usability, and contributor-facing clarity |
 | **Coordinator / integrator** | Task definition, cross-role discussion, integration, final diff, and verification |
 
-Roles are starting points, not silos. For substantial or cross-cutting work, all four roles participate in a short kickoff before implementation:
+Roles are starting points, not silos. For substantial or cross-cutting work, all four roles participate in a short kickoff before implementation. Name the coordinator for that task in the kickoff; do not assume the same coordinator for future tasks:
 
 1. Each role posts one concise finding from its area and one concrete question addressed to a different role. Route the questions so every role receives one.
 2. Each recipient replies to the question, including when the answer is uncertain or needs verification. Resolve the questions that affect scope or design before coding; carry lesser open questions into the plan with an owner.
@@ -33,7 +33,7 @@ If a role is unavailable, the coordinator records the gap and covers that perspe
 ## Working sequence
 
 1. **Orient.** Check the branch and working tree, then read the relevant project docs and nearby implementation/tests. State the intended outcome and constraints before changing files.
-2. **Kick off substantial work.** Complete the four-role finding/question/reply exchange above, then have the coordinator record the decisions and plan before implementation.
+2. **Kick off substantial work.** Name the task's coordinator in the kickoff (Irelia for this PR), complete the four-role finding/question/reply exchange above, then have the coordinator record the decisions and plan before implementation.
 3. **Plan and divide.** Define acceptance criteria and assign small, bounded tasks that can be pursued independently. Agree file ownership first; avoid concurrent edits to the same file. Share useful discoveries, assumptions, and blockers across roles.
 4. **Design before implementation.** Ask the architecture role to identify affected components, invariants, and the smallest viable change. Resolve material design disagreements before merging parallel work.
 5. **Implement and test.** Make reviewable changes. The implementation role should add or update focused tests for changed behavior and report exact commands and outcomes. Do not silently broaden scope to unrelated cleanup.
